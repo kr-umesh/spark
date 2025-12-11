@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  json-data-cleaner:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./cleaned:/app/cleaned
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1

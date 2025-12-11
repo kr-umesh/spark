@@ -1,0 +1,87 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john.doe@example.com",
+      "profile": {
+        "age": 30,
+        "address": {
+          "street": "123 Main St",
+          "city": "New York",
+          "zipcode": "10001"
+        },
+        "preferences": {
+          "newsletter": true,
+          "notifications": false
+        }
+      },
+      "orders": [
+        {
+          "orderId": "ORD001",
+          "amount": 99.99,
+          "items": [
+            {"name": "Product A", "quantity": 2},
+            {"name": "Product B", "quantity": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Jane Smith",
+      "email": "jane.smith@example.com",
+      "profile": {
+        "age": 25,
+        "address": {
+          "street": "456 Oak Ave",
+          "city": "Los Angeles",
+          "zipcode": "90210"
+        },
+        "preferences": {
+          "newsletter": false,
+          "notifications": true
+        }
+      },
+      "orders": []
+    },
+    {
+      "id": 3,
+      "name": "Bob Johnson",
+      "email": "bob.johnson@example.com",
+      "profile": {
+        "age": null,
+        "address": {
+          "street": "789 Pine Rd",
+          "city": "Chicago",
+          "zipcode": null
+        },
+        "preferences": {
+          "newsletter": true,
+          "notifications": null
+        }
+      },
+      "orders": [
+        {
+          "orderId": "ORD002",
+          "amount": 149.50,
+          "items": [
+            {"name": "Product C", "quantity": 1}
+          ]
+        },
+        {
+          "orderId": "ORD003",
+          "amount": 75.25,
+          "items": [
+            {"name": "Product A", "quantity": 1},
+            {"name": "Product D", "quantity": 3}
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "timestamp": "2023-01-15T10:30:00Z"
+  }
+}

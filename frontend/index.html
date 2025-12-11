@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Data Cleaner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .upload-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px dashed #ccc;
+            text-align: center;
+            border-radius: 5px;
+        }
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .btn-preview {
+            background-color: #2196F3;
+        }
+        .btn-preview:hover {
+            background-color: #0b7dda;
+        }
+        #downloadSection {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #e8f5e9;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .status {
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .loading {
+            color: #ff9800;
+        }
+        .success {
+            color: #4CAF50;
+        }
+        .error {
+            color: #f44336;
+        }
+        #previewSection {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #e3f2fd;
+            border-radius: 5px;
+        }
+        #previewContent {
+            text-align: left;
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            max-height: 400px;
+            overflow: auto;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JSON Data Cleaner</h1>
+        <p>Upload a messy JSON file and clean it</p>
+        
+        <div class="upload-section">
+            <input type="file" id="fileInput" accept=".json">
+            <p>Choose a JSON file to clean</p>
+        </div>
+        
+        <div style="text-align: center;">
+            <button id="cleanBtn" class="btn" disabled>Clean Data</button>
+        </div>
+        
+        <div id="status"></div>
+        
+        <div id="downloadSection">
+            <h3>Cleaning Complete!</h3>
+            <p>Your cleaned data is ready:</p>
+            <button id="previewBtn" class="btn btn-preview">Preview Data</button>
+            <a id="downloadLink" class="btn" download>Download Cleaned File</a>
+            <p><small>Note: File will be downloaded as either JSON or CSV based on your data</small></p>
+        </div>
+        
+        <div id="previewSection">
+            <h3>Preview</h3>
+            <pre id="previewContent">Preview content will appear here...</pre>
+            <button id="closePreviewBtn" class="btn">Close Preview</button>
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const cleanBtn = document.getElementById('cleanBtn');
+        const statusDiv = document.getElementById('status');
+        const downloadSection = document.getElementById('downloadSection');
+        const downloadLink = document.getElementById('downloadLink');
+        const previewBtn = document.getElementById('previewBtn');
+        const previewSection = document.getElementById('previewSection');
+        const previewContent = document.getElementById('previewContent');
+        const closePreviewBtn = document.getElementById('closePreviewBtn');
+        
+        let uploadedFileName = '';
+        let fileId = '';
+        
+        fileInput.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                cleanBtn.disabled = false;
+                uploadedFileName = this.files[0].name;
+                showStatus(`Selected file: ${uploadedFileName}`, 'loading');
+            } else {
+                cleanBtn.disabled = true;
+                uploadedFileName = '';
+                showStatus('', '');
+            }
+        });
+        
+        cleanBtn.addEventListener('click', async function() {
+            if (!fileInput.files.length) return;
+            
+            const file = fileInput.files[0];
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            // Show loading status
+            showStatus('Uploading and cleaning data...', 'loading');
+            cleanBtn.disabled = true;
+            
+            try {
+                // Upload file
+                const uploadResponse = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!uploadResponse.ok) {
+                    throw new Error('Upload failed');
+                }
+                
+                const uploadResult = await uploadResponse.json();
+                fileId = uploadResult.file_id;
+                
+                // Process file
+                showStatus('Processing data...', 'loading');
+                const processResponse = await fetch(`/process/${fileId}`, {
+                    method: 'POST'
+                });
+                
+                if (!processResponse.ok) {
+                    throw new Error('Processing failed');
+                }
+                
+                const processResult = await processResponse.json();
+                
+                // Show download link
+                showStatus('Cleaning complete!', 'success');
+                downloadSection.style.display = 'block';
+                downloadLink.href = `/download/${processResult.file_id}`;
+                downloadLink.download = processResult.filename;
+                downloadLink.textContent = `Download ${processResult.filename}`;
+            } catch (error) {
+                console.error('Error:', error);
+                showStatus('Error: ' + error.message, 'error');
+                cleanBtn.disabled = false;
+            }
+        });
+        
+        previewBtn.addEventListener('click', async function() {
+            if (!fileId) return;
+            
+            try {
+                showStatus('Loading preview...', 'loading');
+                const previewResponse = await fetch(`/preview/${fileId}`);
+                
+                if (!previewResponse.ok) {
+                    throw new Error('Failed to load preview');
+                }
+                
+                const previewResult = await previewResponse.json();
+                
+                // Display preview
+                previewContent.textContent = previewResult.content;
+                previewSection.style.display = 'block';
+                showStatus('Preview loaded', 'success');
+            } catch (error) {
+                console.error('Preview error:', error);
+                showStatus('Error loading preview: ' + error.message, 'error');
+            }
+        });
+        
+        closePreviewBtn.addEventListener('click', function() {
+            previewSection.style.display = 'none';
+        });
+        
+        function showStatus(message, type) {
+            statusDiv.innerHTML = message ? `<div class="status ${type}">${message}</div>` : '';
+        }
+    </script>
+</body>
+</html>

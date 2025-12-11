@@ -1,0 +1,36 @@
+[
+  {
+    "id": 1,
+    "first_name": "John",
+    "last_name": "Doe",
+    "contact_info_email": "john.doe@example.com",
+    "contact_info_phone": "555-1234",
+    "contact_info_address_street": "123 Main St",
+    "contact_info_address_city": "New York",
+    "contact_info_address_zipcode": "10001",
+    "job_details_position": "Software Engineer",
+    "job_details_department": "Engineering",
+    "job_details_salary": 75000,
+    "job_details_start_date": "2020-01-15",
+    "skills": "['Python', 'JavaScript', 'SQL']",
+    "is_active": true,
+    "last_login": null
+  },
+  {
+    "id": 2,
+    "first_name": "Jane",
+    "last_name": "Smith",
+    "contact_info_email": "jane.smith@example.com",
+    "contact_info_phone": null,
+    "contact_info_address_street": "456 Park Ave",
+    "contact_info_address_city": "Los Angeles",
+    "contact_info_address_zipcode": "90210",
+    "job_details_position": "Product Manager",
+    "job_details_department": "Product",
+    "job_details_salary": 85000,
+    "job_details_start_date": "2019-03-22",
+    "skills": "['Product Strategy', 'Agile', 'Analytics']",
+    "is_active": true,
+    "last_login": "2023-06-15"
+  }
+]

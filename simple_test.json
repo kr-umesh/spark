@@ -1,0 +1,24 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john@example.com",
+      "address": {
+        "street": "123 Main St",
+        "city": "New York"
+      },
+      "tags": ["developer", "python"]
+    },
+    {
+      "id": 2,
+      "name": "Jane Smith",
+      "email": null,
+      "address": {
+        "street": "456 Oak Ave",
+        "city": "Los Angeles"
+      },
+      "tags": ["designer", "ui"]
+    }
+  ]
+}

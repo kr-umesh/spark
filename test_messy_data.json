@@ -1,0 +1,105 @@
+{
+  "employees": [
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Doe",
+      "contactInfo": {
+        "email": "john.doe@company.com",
+        "phone": "555-1234",
+        "address": {
+          "street": "123 Main St",
+          "city": "New York",
+          "zipCode": "10001"
+        }
+      },
+      "jobDetails": {
+        "position": "Software Engineer",
+        "department": "Engineering",
+        "salary": 75000,
+        "startDate": "2020-01-15"
+      },
+      "skills": ["Python", "JavaScript", "SQL"],
+      "isActive": true,
+      "lastLogin": null
+    },
+    {
+      "id": 2,
+      "firstName": "Jane",
+      "lastName": "Smith",
+      "contactInfo": {
+        "email": "jane.smith@company.com",
+        "phone": null,
+        "address": {
+          "street": "456 Park Ave",
+          "city": "Los Angeles",
+          "zipCode": "90210"
+        }
+      },
+      "jobDetails": {
+        "position": "Product Manager",
+        "department": "Product",
+        "salary": 85000,
+        "startDate": "2019-03-22"
+      },
+      "skills": ["Product Strategy", "Agile", "Analytics"],
+      "isActive": true,
+      "lastLogin": "2023-06-15"
+    },
+    {
+      "id": 3,
+      "firstName": "Bob",
+      "lastName": "Johnson",
+      "contactInfo": {
+        "email": "bob.johnson@company.com",
+        "phone": "555-5678",
+        "address": {
+          "street": "789 Oak St",
+          "city": "Chicago",
+          "zipCode": null
+        }
+      },
+      "jobDetails": {
+        "position": "Designer",
+        "department": "Design",
+        "salary": 65000,
+        "startDate": "2021-07-10"
+      },
+      "skills": ["UI/UX", "Figma", "Illustrator"],
+      "isActive": false,
+      "lastLogin": "2022-12-01"
+    },
+    {
+      "id": 4,
+      "firstName": "Alice",
+      "lastName": "Williams",
+      "contactInfo": {
+        "email": "alice.williams@company.com",
+        "phone": "555-9012",
+        "address": {
+          "street": "321 Elm St",
+          "city": "San Francisco",
+          "zipCode": "94102"
+        }
+      },
+      "jobDetails": {
+        "position": "Data Scientist",
+        "department": "Analytics",
+        "salary": 90000,
+        "startDate": "2020-11-05"
+      },
+      "skills": ["Python", "Machine Learning", "Statistics"],
+      "isActive": true,
+      "lastLogin": null
+    }
+  ],
+  "companyInfo": {
+    "name": "TechCorp",
+    "founded": 2010,
+    "headquarters": {
+      "city": "San Francisco",
+      "state": "CA"
+    }
+  },
+  "lastUpdated": "2023-06-20"
+}
